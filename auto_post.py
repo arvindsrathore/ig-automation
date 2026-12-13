@@ -58,7 +58,7 @@ def get_public_url(drive_file_id):
 # === Step D: Instagram Graph API Function ===
 def post_instagram_reel(video_url, caption):
     """Post a reel to Instagram using the Graph API, with polling until the media is ready."""
-    create_url = f"https://graph.facebook.com/v17.0/{INSTAGRAM_USER_ID}/media"
+    create_url = f"https://graph.instagram.com/v17.0/{INSTAGRAM_USER_ID}/media"
     params = {
         "media_type": "REELS",
         "video_url": video_url,
@@ -75,7 +75,7 @@ def post_instagram_reel(video_url, caption):
     creation_id = data["id"]
     time.sleep(2)
     
-    publish_url = f"https://graph.facebook.com/v17.0/{INSTAGRAM_USER_ID}/media_publish"
+    publish_url = f"https://graph.instagram.com/v17.0/{INSTAGRAM_USER_ID}/media_publish"
     publish_params = {
         "creation_id": creation_id,
         "access_token": ACCESS_TOKEN
