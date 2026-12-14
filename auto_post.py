@@ -80,7 +80,7 @@ def post_instagram_reel(video_url, caption):
         "creation_id": creation_id,
         "access_token": ACCESS_TOKEN
     }
-    max_retries = 10
+    max_retries = 25
     retry_delay = 10  # seconds
     for attempt in range(max_retries):
         publish_response = requests.post(publish_url, params=publish_params)
